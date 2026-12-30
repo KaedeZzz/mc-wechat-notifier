@@ -61,10 +61,16 @@ class NotifierServiceTest {
             NotificationMessage msg = service.buildJoinMessage(
                     settings, "Steve", List.of("Steve", "Alex"));
 
-            assertEquals("[DatHost 模组服] Steve 上线了", msg.title());
+            assertEquals("🟢 Steve 上线了｜在线2人：Alex、Steve", msg.title());
             assertTrue(msg.markdown().contains("2026-12-30 18:00:00"));
             assertTrue(msg.markdown().contains("2 人（Alex、Steve）"));
             assertTrue(msg.plainText().contains("Steve"));
+
+            assertEquals(
+                    "在线5人：A、B、C、D等",
+                    NotifierService.formatCompactOnlineTitleSuffix(List.of("E", "D", "C", "B", "A"))
+            );
+            assertEquals("在线0人", NotifierService.formatCompactOnlineTitleSuffix(List.of()));
         } finally {
             service.shutdown();
         }

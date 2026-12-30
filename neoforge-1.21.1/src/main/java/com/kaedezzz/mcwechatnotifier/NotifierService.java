@@ -109,6 +109,20 @@ public class NotifierService {
         return sorted.size() + " 人（" + String.join("、", sorted) + "）";
     }
 
+    public static String formatCompactOnlineTitleSuffix(List<String> onlinePlayers) {
+        if (onlinePlayers == null || onlinePlayers.isEmpty()) {
+            return "在线0人";
+        }
+        List<String> sorted = new ArrayList<>(onlinePlayers);
+        sorted.sort(Comparator.comparing(s -> s.toLowerCase(Locale.ROOT)));
+        int maxShown = 4;
+        if (sorted.size() <= maxShown) {
+            return "在线" + sorted.size() + "人：" + String.join("、", sorted);
+        }
+        return "在线" + sorted.size() + "人："
+                + String.join("、", sorted.subList(0, maxShown)) + "等";
+    }
+
     public NotificationMessage buildJoinMessage(
             NotifierSettings settings,
             String playerName,
@@ -116,7 +130,7 @@ public class NotifierService {
     ) {
         String now = formatTimestamp(settings);
         String onlineSummary = formatOnlineSummary(onlinePlayers);
-        String title = "[" + settings.serverName() + "] " + playerName + " 上线了";
+        String title = "🟢 " + playerName + " 上线了｜" + formatCompactOnlineTitleSuffix(onlinePlayers);
         String markdown = "### 🟢 MC 玩家上线提醒\n"
                 + "> **服务器**：" + settings.serverName() + "\n"
                 + "> **玩家**：<font color=\"info\">" + playerName + "</font>\n"
@@ -135,7 +149,7 @@ public class NotifierService {
     ) {
         String now = formatTimestamp(settings);
         String onlineSummary = formatOnlineSummary(remainingPlayers);
-        String title = "[" + settings.serverName() + "] " + playerName + " 下线了";
+        String title = "⚪ " + playerName + " 下线了｜" + formatCompactOnlineTitleSuffix(remainingPlayers);
         String markdown = "### ⚪ MC 玩家下线提醒\n"
                 + "> **服务器**：" + settings.serverName() + "\n"
                 + "> **玩家**：<font color=\"comment\">" + playerName + "</font>\n"
@@ -151,7 +165,7 @@ public class NotifierService {
         String now = formatTimestamp(settings);
         if (started) {
             return new NotificationMessage(
-                    "[" + settings.serverName() + "] 服务器已启动",
+                    "🚀 " + settings.serverName() + " 已启动｜可以进服了",
                     "### 🚀 MC 服务器已启动\n"
                             + "> **服务器**：" + settings.serverName() + "\n"
                             + "> **时间**：" + now + "\n"
@@ -160,7 +174,7 @@ public class NotifierService {
             );
         }
         return new NotificationMessage(
-                "[" + settings.serverName() + "] 服务器正在关闭",
+                "🛑 " + settings.serverName() + " 正在关闭",
                 "### 🛑 MC 服务器正在关闭\n"
                         + "> **服务器**：" + settings.serverName() + "\n"
                         + "> **时间**：" + now + "\n"
@@ -173,7 +187,7 @@ public class NotifierService {
         String now = formatTimestamp(settings);
         String onlineSummary = formatOnlineSummary(onlinePlayers);
         return new NotificationMessage(
-                "[" + settings.serverName() + "] 通知测试成功",
+                "✅ 通知测试成功｜" + formatCompactOnlineTitleSuffix(onlinePlayers),
                 "### ✅ MC 上线通知 Mod 配置成功\n"
                         + "> **服务器**：" + settings.serverName() + "\n"
                         + "> **测试时间**：" + now + "\n"

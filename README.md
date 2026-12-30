@@ -24,7 +24,7 @@
    ```
 
 ### 第 2 步：下载 `.jar` 上传到 DatHost
-1. 打开本仓库右侧的 **[Releases](https://github.com/KaedeZzz/mc-wechat-notifier/releases)**，下载最新的 `mc_wechat_notifier-neoforge-1.21.1-1.0.1.jar`。
+1. 打开本仓库右侧的 **[Releases](https://github.com/KaedeZzz/mc-wechat-notifier/releases)**，下载最新的 `mc_wechat_notifier-neoforge-1.21.1-1.0.2.jar`。
 2. 打开 DatHost 网页后台 → 进入你的 MC 服务器 → **File Manager** → 打开 `/mods` 文件夹，把 `.jar` 拖进去。
 3. **启动或重启一次服务器**（首次启动会自动生成配置文件）。
 

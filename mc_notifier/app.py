@@ -72,10 +72,19 @@ class MinecraftMonitorApp:
         names = "、".join(sorted(self.online_players))
         return f"{count} 人（{names}）"
 
+    def format_compact_online_title_suffix(self) -> str:
+        count = len(self.online_players)
+        if count == 0:
+            return "在线0人"
+        sorted_names = sorted(self.online_players, key=str.lower)
+        if count <= 4:
+            return f"在线{count}人：{'、'.join(sorted_names)}"
+        return f"在线{count}人：{'、'.join(sorted_names[:4])}等"
+
     def build_join_message(self, player: str) -> NotificationMessage:
         now_str = self._now_fn().strftime("%Y-%m-%d %H:%M:%S")
         online_summary = self.format_online_summary()
-        title = f"[{self.config.server_name}] {player} 上线了"
+        title = f"🟢 {player} 上线了｜{self.format_compact_online_title_suffix()}"
         markdown = (
             "### 🟢 MC 玩家上线提醒\n"
             f"> **服务器**：{self.config.server_name}\n"
@@ -93,7 +102,7 @@ class MinecraftMonitorApp:
     def build_leave_message(self, player: str) -> NotificationMessage:
         now_str = self._now_fn().strftime("%Y-%m-%d %H:%M:%S")
         online_summary = self.format_online_summary()
-        title = f"[{self.config.server_name}] {player} 下线了"
+        title = f"⚪ {player} 下线了｜{self.format_compact_online_title_suffix()}"
         markdown = (
             "### ⚪ MC 玩家下线提醒\n"
             f"> **服务器**：{self.config.server_name}\n"
