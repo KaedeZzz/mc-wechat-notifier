@@ -24,7 +24,7 @@
    ```
 
 ### 第 2 步：下载 `.jar` 上传到 DatHost
-1. 打开本仓库右侧的 **[Releases](https://github.com/KaedeZzz/mc-wechat-notifier/releases)**，下载最新的 `mc_wechat_notifier-neoforge-1.21.1-1.0.0.jar`。
+1. 打开本仓库右侧的 **[Releases](https://github.com/KaedeZzz/mc-wechat-notifier/releases)**，下载最新的 `mc_wechat_notifier-neoforge-1.21.1-1.0.1.jar`。
 2. 打开 DatHost 网页后台 → 进入你的 MC 服务器 → **File Manager** → 打开 `/mods` 文件夹，把 `.jar` 拖进去。
 3. **启动或重启一次服务器**（首次启动会自动生成配置文件）。
 
@@ -37,7 +37,7 @@
    timezone = "Asia/Shanghai"
    notifyJoin = true
    notifyLeave = false
-   joinCooldownSeconds = 30
+   joinCooldownSeconds = 600
 
    [wecom]
    enabled = true
@@ -62,7 +62,7 @@
 - **自动过滤假人**：自动识别并忽略 NeoForge `FakePlayer`（如机械动力 Deployer、通用机械假人等），也支持配置 `ignorePlayers` 正则名单。
 - **北京时间自动校准**：默认 `timezone = "Asia/Shanghai"`，即使 DatHost 节点在海外 UTC 时区，群里仍显示准确的北京时间。
 - **零卡服**：所有网络请求在独立后台线程异步发送 + 指数退避重试，绝不影响服务器 TPS。
-- **防刷屏冷却**：同一玩家 30 秒内掉线重连不重复轰炸群聊。
+- **防刷屏冷却**：同一玩家 10 分钟（600 秒）内掉线重连不重复轰炸群聊。
 
 ### 自行编译 Mod（开发者）
 ```bash

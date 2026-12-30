@@ -60,8 +60,8 @@ public final class ModConfigHolder {
                 .comment("服务器关闭时发送通知 / Send notification when server stops")
                 .define("notifyServerStop", false);
         JOIN_COOLDOWN_SECONDS = BUILDER
-                .comment("同一玩家短时间内掉线重连的冷却秒数（防刷屏，0 为关闭）/ Per-player reconnect cooldown in seconds")
-                .defineInRange("joinCooldownSeconds", 30, 0, 86400);
+                .comment("同一玩家短时间内掉线重连的冷却秒数（默认 600 秒即 10 分钟，0 为关闭）/ Per-player reconnect cooldown in seconds")
+                .defineInRange("joinCooldownSeconds", 600, 0, 86400);
         IGNORE_PLAYERS = BUILDER
                 .comment("忽略的玩家名（支持正则表达式，如 [\"bot_.*\"]）/ Player name regexes to ignore")
                 .defineListAllowEmpty("ignorePlayers", List.of(), () -> "", o -> o instanceof String);
@@ -96,8 +96,8 @@ public final class ModConfigHolder {
                 .comment("PushPlus 群组编码（留空则只发给自己）")
                 .define("topic", "");
         PUSHPLUS_TEMPLATE = BUILDER
-                .comment("PushPlus 消息模板: markdown / txt / html")
-                .define("template", "markdown");
+                .comment("PushPlus 消息模板: txt（推荐，排版干净） / markdown / html")
+                .define("template", "txt");
         BUILDER.pop();
 
         BUILDER.comment("通用自定义 Webhook（可选） / Generic Custom Webhook").push("custom_webhook");

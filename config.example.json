@@ -8,7 +8,7 @@
   "notify_leave": false,
   "notify_server_start": false,
   "notify_server_stop": false,
-  "join_cooldown_seconds": 30,
+  "join_cooldown_seconds": 600,
   "ignore_players": [],
   "notifiers": [
     {
@@ -25,7 +25,7 @@
       "enabled": false,
       "token": "YOUR_PUSHPLUS_TOKEN",
       "topic": "",
-      "template": "markdown",
+      "template": "txt",
       "timeout_seconds": 10
     }
   ],

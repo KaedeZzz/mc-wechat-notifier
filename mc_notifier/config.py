@@ -19,7 +19,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "notify_leave": False,
     "notify_server_start": False,
     "notify_server_stop": False,
-    "join_cooldown_seconds": 30,
+    "join_cooldown_seconds": 600,
     "ignore_players": [],
     "notifiers": [
         {
@@ -36,7 +36,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
             "enabled": False,
             "token": "YOUR_PUSHPLUS_TOKEN",
             "topic": "",
-            "template": "markdown",
+            "template": "txt",
             "timeout_seconds": 10,
         },
     ],
@@ -64,7 +64,7 @@ class AppConfig:
     notify_leave: bool = False
     notify_server_start: bool = False
     notify_server_stop: bool = False
-    join_cooldown_seconds: float = 30.0
+    join_cooldown_seconds: float = 600.0
     ignore_players: list[str] = field(default_factory=list)
     notifiers: list[dict[str, Any]] = field(default_factory=list)
     retry: RetryConfig = field(default_factory=RetryConfig)
@@ -106,7 +106,7 @@ def load_config(config_path: str | Path) -> AppConfig:
     if poll_interval <= 0:
         raise ValueError("poll_interval_seconds 必须大于 0")
 
-    join_cooldown = float(raw.get("join_cooldown_seconds", 30.0))
+    join_cooldown = float(raw.get("join_cooldown_seconds", 600.0))
     if join_cooldown < 0:
         raise ValueError("join_cooldown_seconds 不能为负数")
 
