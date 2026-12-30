@@ -1,0 +1,42 @@
+name: Build NeoForge 1.21.1 Mod
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'neoforge-1.21.1/**'
+      - '.github/workflows/build-neoforge.yml'
+  pull_request:
+    paths:
+      - 'neoforge-1.21.1/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: neoforge-1.21.1
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Build and test JAR
+        run: gradle build --no-daemon
+
+      - name: Upload built JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mc-wechat-notifier-neoforge-1.21.1
+          path: neoforge-1.21.1/build/libs/*.jar
