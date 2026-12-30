@@ -1,0 +1,18 @@
+[Unit]
+Description=Minecraft Player Login Notifier for WeCom/WeChat
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 请修改为你运行 MC 服务器的用户名和程序实际所在路径
+User=minecraft
+WorkingDirectory=/opt/mc-wechat-notifier
+ExecStart=/usr/bin/python3 -m mc_notifier --config /opt/mc-wechat-notifier/config.json
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

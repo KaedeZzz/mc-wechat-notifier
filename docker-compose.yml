@@ -1,0 +1,16 @@
+services:
+  mc-wechat-notifier:
+    build: .
+    container_name: mc-wechat-notifier
+    restart: unless-stopped
+    volumes:
+      # 挂载你的 config.json
+      - ./config.json:/app/config.json:ro
+      # 只读挂载你的 MC 服务器 logs 目录（请修改左侧宿主机路径）
+      - /path/to/minecraft/logs:/mc-logs:ro
+    environment:
+      # 容器内对应挂载的日志路径（会覆盖 config.json 里的 log_path）
+      - MC_LOG_PATH=/mc-logs/latest.log
+      # 可选：直接通过环境变量覆盖企业微信 Webhook
+      # - WECOM_WEBHOOK_URL=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=YOUR_KEY
+      - TZ=Asia/Shanghai

@@ -1,0 +1,36 @@
+{
+  "server_name": "我的 MC 模组服",
+  "log_path": "/path/to/minecraft/logs/latest.log",
+  "log_encoding": "utf-8",
+  "poll_interval_seconds": 0.5,
+  "reconstruct_online_on_start": true,
+  "notify_join": true,
+  "notify_leave": false,
+  "notify_server_start": false,
+  "notify_server_stop": false,
+  "join_cooldown_seconds": 30,
+  "ignore_players": [],
+  "notifiers": [
+    {
+      "type": "wecom",
+      "enabled": true,
+      "webhook_url": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=YOUR_KEY_HERE",
+      "msgtype": "markdown",
+      "mention_all": false,
+      "mentioned_mobile_list": [],
+      "timeout_seconds": 10
+    },
+    {
+      "type": "pushplus",
+      "enabled": false,
+      "token": "YOUR_PUSHPLUS_TOKEN",
+      "topic": "",
+      "template": "markdown",
+      "timeout_seconds": 10
+    }
+  ],
+  "retry": {
+    "max_attempts": 3,
+    "backoff_seconds": 2.0
+  }
+}
